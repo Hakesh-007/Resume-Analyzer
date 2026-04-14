@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClarifiedPro | AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        
+        <div class="container nav-content">
+            <div class="logo" id="logo">ClarifiedPro</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link" id="nav-dashboard">Dashboard</a>
+                <a href="#" class="nav-link active" id="nav-analysis">Resume Analysis</a>
+                
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="settings-btn">
+                    <i data-lucide="settings"></i>
+                </button>
+                
+            </div>
+            <div id="settings-popup" class="settings-popup hidden">
+                <h3>Settings</h3>
+                <div class="setting-item">
+                    <span>Dark Mode</span>
+                    <button id="dark-toggle" class="toggle-btn">OFF</button>
+               </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Input View -->
+        <div id="input-view" class="view active">
+            <section class="hero container">
+                <h1>AI Resume Analyzer</h1>
+                <p>Analyze your resume against job descriptions with surgical precision. Get instant feedback on keyword alignment and role suitability.</p>
+            </section>
+
+            <section class="interaction-grid container">
+                <div class="card-container">
+                    <div class="card-header">
+                        <i data-lucide="file-text" class="primary-icon"></i>
+                        <h2>Your Resume</h2>
+                    </div>
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">
+                            <i data-lucide="upload"></i>
+                        </div>
+                        <p class="upload-text">Click to upload or drag and drop</p>
+                        <p class="upload-subtext">PDF, DOCX up to 10MB</p>
+                        <input type="file" id="file-input" accept=".pdf,.docx" hidden>
+                    </div>
+                </div>
+
+                <div class="card-container">
+                    <div class="card-header">
+                        <i data-lucide="briefcase" class="primary-icon"></i>
+                        <h2>Job Description</h2>
+                    </div>
+                    <div class="textarea-container">
+                        <textarea id="job-description" placeholder="Paste the full job description here to compare against your resume..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-section container">
+                <button class="btn-primary" id="analyze-btn">
+                    <i data-lucide="sparkles"></i>
+                    Analyze Resume
+                </button>
+            </section>
+
+            <section class="features container">
+                <div class="features-header">
+                    <h3>How it works</h3>
+                    <div class="accent-line"></div>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card primary-border">
+                        <div class="feature-icon primary-bg"><i data-lucide="target"></i></div>
+                        <h4>ATS Alignment</h4>
+                        <p>Our AI mimics Applicant Tracking Systems to see exactly how your resume scores against specific job keywords.</p>
+                    </div>
+                    <div class="feature-card tertiary-border">
+                        <div class="feature-icon tertiary-bg"><i data-lucide="brain-circuit"></i></div>
+                        <h4>AI Insights</h4>
+                        <p>Receive personalized suggestions to rephrase your experience to better match the role's expectations.</p>
+                    </div>
+                    <div class="feature-card secondary-border">
+                        <div class="feature-icon secondary-bg"><i data-lucide="history"></i></div>
+                        <h4>Historical Tracking</h4>
+                        <p>Keep track of every resume version and job description you've analyzed to measure your improvement.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="view">
+            <div class="container">
+                <header class="results-header">
+                    <h1>Analysis Results</h1>
+                    <p>We've benchmarked your resume against the Senior Product Designer role. Here is how your experience aligns with the current market demands.</p>
+                </header>
+
+                <div class="results-grid">
+                    <!-- Sidebar -->
+                    <aside class="results-sidebar">
+                        <div class="score-card">
+                            <h2 class="card-label">Match Score</h2>
+                            <div class="progress-container">
+                                <svg class="progress-ring" width="192" height="192">
+                                    <circle class="progress-ring-track" cx="96" cy="96" r="88"></circle>
+                                    <circle class="progress-ring-fill" id="score-fill" cx="96" cy="96" r="88"></circle>
+                                </svg>
+                                <div class="score-content">
+                                    <span class="score-value" id="score-text">75%</span>
+                                    <span class="score-status">Strong Alignment</span>
+                                </div>
+                            </div>
+                            <div class="score-badge">
+                                <p>You are in the top 10% of candidates for this specific role.</p>
+                            </div>
+                        </div>
+
+                        <div class="insight-card">
+                            <h3>Market Insight</h3>
+                            <div class="insight-row">
+                                <span>Experience Level</span>
+                                <strong id="exp-level">-</strong>
+                            </div>
+
+                            <div class="insight-row">
+                                <span>Industry Fit</span>
+                                <strong id="industry-fit">-</strong>
+                            </div>
+
+                            <div class="insight-row">
+                                <span>Keywords</span>
+                                <strong id="keyword-status">-</strong>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Main Analysis -->
+                    <section class="results-main">
+                        <div class="analysis-card">
+                            <div class="analysis-header">
+                                <i data-lucide="check-circle-2" class="success-icon"></i>
+                                <h2>Matched Skills</h2>
+                            </div>
+                            <div class="skills-tags" id="matched-skills">
+                                <!-- Dynamic tags -->
+                            </div>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="analysis-header">
+                                <i data-lucide="alert-circle" class="error-icon"></i>
+                                <h2>Missing Skills</h2>
+                            </div>
+                            <div class="skills-tags" id="missing-skills">
+                                <!-- Dynamic tags -->
+                            </div>
+                            <p class="impact-text">*Adding these keywords could increase your score by up to 12%.</p>
+                        </div>
+
+                        <div class="analysis-card suggestions-card">
+                            <div class="suggestions-accent"></div>
+                            <div class="analysis-header">
+                                <i data-lucide="sparkles" class="tertiary-icon"></i>
+                                <h2>AI-Driven Suggestions</h2>
+                            </div>
+                            <ul class="suggestions-list" id="suggestions-list">
+                                <!-- Dynamic list -->
+                            </ul>
+                        </div>
+
+                        <div class="results-actions">
+                            <button class="btn-secondary" id="back-btn">Try Another Resume</button>
+                            
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
